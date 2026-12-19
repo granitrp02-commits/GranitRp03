@@ -100,6 +100,41 @@
     .info-card b { color: #fff; }
     .info-card .highlight { color: #8bb4d6; font-weight: 700; }
 
+    /* Стиль для чата */
+    .chat-card {
+        background: linear-gradient(135deg, #1c3b5a, #0f1f30);
+        border: 1px solid #3b6a9e;
+        border-radius: 20px;
+        padding: 24px 20px;
+        text-align: center;
+        box-shadow: 0 8px 30px rgba(42, 79, 122, 0.5);
+        position: relative;
+        overflow: hidden;
+    }
+    .chat-card::before {
+        content: '';
+        position: absolute;
+        top: -50%; left: -50%;
+        width: 200%; height: 200%;
+        background: radial-gradient(circle, rgba(91,154,224,0.15) 0%, transparent 60%);
+        animation: rotateGlow 8s linear infinite;
+        pointer-events: none;
+    }
+    @keyframes rotateGlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .chat-card .chat-icon { font-size: 52px; margin-bottom: 12px; display: inline-block; animation: floatIcon 3s ease-in-out infinite; }
+    @keyframes floatIcon { 50% { transform: translateY(-6px); } }
+    .chat-card h3 { font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 8px; position: relative; }
+    .chat-card p { font-size: 14px; color: #9cc2e8; line-height: 1.5; margin-bottom: 20px; position: relative; }
+    .chat-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+        background: linear-gradient(90deg, #2aabee, #1c7bb8);
+        color: #fff; text-decoration: none; padding: 16px 28px; border-radius: 14px;
+        font-weight: 800; font-size: 16px; position: relative;
+        box-shadow: 0 6px 20px rgba(42, 171, 238, 0.4);
+        transition: 0.2s; width: 100%;
+    }
+    .chat-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(42, 171, 238, 0.6); }
+
     .tg-btn { display: block; text-align: center; background: linear-gradient(90deg, #2aabee, #1c7bb8); color: #fff; text-decoration: none; padding: 14px; border-radius: 12px; font-weight: 700; margin-top: 15px; }
 
     .wish { text-align: center; font-size: 13px; color: #8bb4d6; margin-top: 10px; line-height: 1.5; }
@@ -176,6 +211,13 @@
                     <div class="forum-meta"><span>Гос. структуры и ОПГ</span></div>
                 </div>
             </div>
+            <div class="forum-item" onclick="openPage('page-chat')">
+                <div class="forum-icon">💬</div>
+                <div class="forum-body">
+                    <div class="forum-title">Наш чат</div>
+                    <div class="forum-meta"><span>Общий чат проекта</span></div>
+                </div>
+            </div>
             <div class="forum-item" onclick="openPage('page-news')">
                 <div class="forum-icon">📢</div>
                 <div class="forum-body">
@@ -198,6 +240,19 @@
                 </div>
             </div>
         </div>
+    </div>
+
+    <!-- НАШ ЧАТ -->
+    <div id="page-chat" class="page">
+        <div class="back-btn" onclick="openPage('page-server-forum')">← Назад</div>
+        <div class="section-title">Наш чат</div>
+        <div class="chat-card">
+            <div class="chat-icon">💬</div>
+            <h3>Общий чат Granit RP</h3>
+            <p>Добро пожаловать в сердце нашего сообщества!<br>Здесь ты можешь найти друзей, обсудить игру, задать вопросы и просто пообщаться с другими игроками.</p>
+            <a href="https://t.me/+-KLaLvJtAPMzOWMy" target="_blank" class="chat-btn">Войти в чат</a>
+        </div>
+        <div class="wish">GranitRp желает вам приятного развития на проекте, мы с вами❤️</div>
     </div>
 
     <!-- ЖАЛОБЫ: ВЫБОР ПОДТЕМЫ -->
